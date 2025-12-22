@@ -43,9 +43,8 @@ export function buildRolePool(playerCount: number): Role[] {
 
 export function assignRoles(playerNames: string[]): PlayerRole[] {
   const pool = buildRolePool(playerNames.length);
-  const shuffledNames = shuffle(playerNames);
 
-  return shuffledNames.map((name, idx) => ({
+  return playerNames.map((name, idx) => ({
     name,
     role: pool[idx],
   }));
