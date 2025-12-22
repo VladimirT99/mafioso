@@ -11,32 +11,36 @@ function shuffle<T>(arr: T[]): T[] {
 
 /**
  * V1 defaults (simple + balanced enough):
- * - 1 Mafia for 4–6 players
- * - 2 Mafia for 7–10 players
- * - Detective for 5+
- * - Doctor for 6+
+ * - 1 Killer up to 10 players
+ * - 2 Killers for 11 players
+ * - 3 Killers for 15+
+ * - 4 Killers for 20+
+ * - Cop for 5+
+ * - Healer for 6+
+ * - Silencer for 8+
  */
 export function buildRolePool(playerCount: number): Role[] {
   if (playerCount < 4) {
     // Still allow testing, but warn in UI later if you want.
-    return Array.from({ length: playerCount }, () => 'Town');
+    return Array.from({ length: playerCount }, () => 'Villager');
   }
 
-  const mafiaCount =
-    playerCount <= 6 ? 1 :
-    playerCount <= 10 ? 2 :
-    Math.max(2, Math.floor(playerCount / 4)); // simple scaling
+  const killerCount =
+    playerCount <= 10 ? 1 :
+    Math.max(2, Math.floor(playerCount / 5)); // simple scaling
 
   const includeDetective = playerCount >= 5;
   const includeDoctor = playerCount >= 6;
+  const includeSilencer = playerCount >=8;
 
   const roles: Role[] = [];
 
-  for (let i = 0; i < mafiaCount; i++) roles.push('Mafia');
-  if (includeDetective) roles.push('Detective');
-  if (includeDoctor) roles.push('Doctor');
+  for (let i = 0; i < killerCount; i++) roles.push('Killer');
+  if (includeDetective) roles.push('Cop');
+  if (includeDoctor) roles.push('Healer');
+  if (includeSilencer) roles.push('Silencer');
 
-  while (roles.length < playerCount) roles.push('Town');
+  while (roles.length < playerCount) roles.push('Villager');
 
   return shuffle(roles);
 }

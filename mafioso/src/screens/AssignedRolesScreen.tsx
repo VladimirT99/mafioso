@@ -28,14 +28,14 @@ export default function AssignedRolesScreen({ route, navigation }: Props) {
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}> 
       <Text style={styles.top}>Pass the phone to:</Text>
-      <Text style={styles.name}>{current.name}</Text>
+      <View style={styles.nameRow}>
+        <View style={styles.accent} />
+        <Text style={styles.name}>{current.name}</Text>
+      </View>
 
       <View style={{ height: 18 }} />
 
-      <Pressable
-        onPress={() => setRevealed((r) => !r)}
-        style={styles.card}
-      >
+  <Pressable onPress={() => setRevealed((r) => !r)} style={styles.card}>
         <Text style={styles.cardTitle}>
           {revealed ? 'Your role is:' : 'Tap to reveal your role'}
         </Text>
@@ -45,7 +45,7 @@ export default function AssignedRolesScreen({ route, navigation }: Props) {
         <Text style={styles.cardHint}>
           {revealed ? 'Tap again to hide' : 'Keep it secret'}
         </Text>
-      </Pressable>
+  </Pressable>
 
       <View style={{ height: 18 }} />
 
@@ -79,19 +79,25 @@ export default function AssignedRolesScreen({ route, navigation }: Props) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 20, justifyContent: 'center' },
-  top: { textAlign: 'center', fontSize: 16, opacity: 0.85, color: colors.muted },
-  name: { textAlign: 'center', fontSize: 34, fontWeight: '900', marginTop: 6, color: colors.white },
+  top: { textAlign: 'center', fontSize: 16, opacity: 0.9, color: colors.muted },
+  nameRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
+  accent: { width: 8, height: 8, borderRadius: 8, backgroundColor: colors.blood, marginRight: 10 },
+  name: { textAlign: 'center', fontSize: 36, fontWeight: '900', marginTop: 6, color: colors.white },
   card: {
-    borderWidth: 1,
-    borderColor: colors.border,
+    borderWidth: 0,
     backgroundColor: colors.panel,
-    borderRadius: 18,
-    padding: 18,
+    borderRadius: 20,
+    padding: 22,
     alignItems: 'center',
+    shadowColor: colors.blood,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.12,
+    shadowRadius: 22,
+    elevation: 6,
   },
   cardTitle: { fontSize: 16, fontWeight: '800', opacity: 0.9, color: colors.muted },
-  role: { fontSize: 40, fontWeight: '900', marginTop: 10, color: colors.white },
-  cardHint: { marginTop: 10, opacity: 0.75, color: colors.muted },
+  role: { fontSize: 44, fontWeight: '900', marginTop: 12, color: colors.white, letterSpacing: 0.6 },
+  cardHint: { marginTop: 12, opacity: 0.8, color: colors.muted },
   progress: { textAlign: 'center', opacity: 0.75, color: colors.muted },
   smallNote: { textAlign: 'center', opacity: 0.75, color: colors.muted },
 });

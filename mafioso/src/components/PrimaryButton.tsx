@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, Text, StyleSheet } from 'react-native';
+import { Pressable, Text, StyleSheet, View } from 'react-native';
 import colors from '../theme/colors';
 
 export default function PrimaryButton(props: {
@@ -12,30 +12,46 @@ export default function PrimaryButton(props: {
       onPress={props.onPress}
       disabled={props.disabled}
       style={({ pressed }) => [
-  styles.btn,
-  props.disabled ? styles.disabled : null,
-  pressed && !props.disabled ? styles.pressed : null,
+        styles.wrapper,
+        props.disabled ? styles.disabledWrapper : null,
+        pressed && !props.disabled ? styles.pressedWrapper : null,
       ]}
+      accessibilityRole="button"
     >
-      <Text style={styles.text}>{props.title}</Text>
+      <View style={styles.inner}>
+        <Text style={styles.text}>{props.title.toUpperCase()}</Text>
+      </View>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  btn: {
+  wrapper: {
+    borderRadius: 14,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.22,
+    shadowRadius: 20,
+    elevation: 8,
+  },
+  inner: {
+    backgroundColor: colors.blood,
     paddingVertical: 14,
     paddingHorizontal: 18,
-    borderRadius: 12,
-    backgroundColor: colors.blood,
+    borderRadius: 14,
     alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.18,
-    shadowRadius: 16,
-    elevation: 6,
+    justifyContent: 'center',
+    // subtle inner highlight using overlay-like border
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.04)'
   },
-  pressed: { transform: [{ translateY: 1 }], backgroundColor: colors.bloodDark },
-  disabled: { opacity: 0.45, backgroundColor: colors.panel },
-  text: { color: colors.white, fontSize: 16, fontWeight: '700' },
+  pressedWrapper: { transform: [{ scale: 0.995 }] },
+  disabledWrapper: {
+    shadowOpacity: 0,
+  },
+  disabledInner: {
+    backgroundColor: colors.panel,
+  },
+  disabled: { opacity: 0.7 },
+  text: { color: colors.white, fontSize: 14, fontWeight: '800', letterSpacing: 1 },
 });

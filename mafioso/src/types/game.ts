@@ -1,4 +1,4 @@
-export type Role = 'Mafia' | 'Town' | 'Detective' | 'Doctor';
+export type Role = 'Killer' | 'Villager' | 'Cop' | 'Healer'| 'Silencer';
 
 export type PlayerRole = {
   name: string;

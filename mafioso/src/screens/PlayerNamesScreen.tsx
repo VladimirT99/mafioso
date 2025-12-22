@@ -64,18 +64,23 @@ export default function PlayerNamesScreen({ route, navigation }: Props) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 20 },
-  title: { fontSize: 22, fontWeight: '900', textAlign: 'center', marginTop: 8, color: colors.white },
+  container: { flex: 1, padding: 22 },
+  title: { fontSize: 26, fontWeight: '900', textAlign: 'center', marginTop: 8, color: colors.white },
   subtitle: { textAlign: 'center', opacity: 0.85, marginTop: 6, color: colors.muted },
   input: {
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 12,
-    padding: 12,
-    marginBottom: 10,
-    backgroundColor: colors.inputBg,
+    borderWidth: 0,
+    borderRadius: 14,
+    padding: 14,
+    marginBottom: 12,
+    backgroundColor: colors.panel,
     fontSize: 16,
     color: colors.white,
+    // elevated look
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.12,
+    shadowRadius: 12,
+    elevation: 3,
   },
-  warn: { textAlign: 'center', color: colors.warning, fontWeight: '700', marginBottom: 10 },
+  warn: { textAlign: 'center', color: colors.warning, fontWeight: '700', marginBottom: 10, marginTop: 6 },
 });

@@ -46,18 +46,22 @@ export default function PlayerCountScreen({ navigation }: Props) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 20, justifyContent: 'center' },
-  label: { fontSize: 22, fontWeight: '800', marginBottom: 10, textAlign: 'center', color: colors.white },
+  container: { flex: 1, padding: 24, justifyContent: 'center' },
+  label: { fontSize: 26, fontWeight: '900', marginBottom: 12, textAlign: 'center', color: colors.white },
   input: {
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 14,
-    padding: 14,
-    fontSize: 18,
+    borderWidth: 0,
+    borderRadius: 16,
+    padding: 16,
+    fontSize: 22,
     textAlign: 'center',
-    backgroundColor: colors.inputBg,
+    backgroundColor: colors.panel,
     color: colors.white,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.14,
+    shadowRadius: 18,
+    elevation: 4,
   },
-  hint: { textAlign: 'center', marginTop: 10, opacity: 0.8, color: colors.muted },
-  warn: { textAlign: 'center', marginTop: 8, color: colors.warning, fontWeight: '700' },
+  hint: { textAlign: 'center', marginTop: 12, opacity: 0.8, color: colors.muted },
+  warn: { textAlign: 'center', marginTop: 8, color: colors.warning, fontWeight: '800' },
 });

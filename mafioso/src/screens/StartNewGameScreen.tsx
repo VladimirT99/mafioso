@@ -27,8 +27,8 @@ export default function StartNewGameScreen({ navigation }: Props) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 20, justifyContent: 'center' },
-  title: { fontSize: 44, fontWeight: '900', textAlign: 'center', color: colors.white },
+  container: { flex: 1, padding: 28, justifyContent: 'center' },
+  title: { fontSize: 48, fontWeight: '900', textAlign: 'center', color: colors.white, letterSpacing: 0.6 },
   subtitle: { fontSize: 16, opacity: 0.85, textAlign: 'center', marginTop: 6, color: colors.muted },
-  note: { textAlign: 'center', opacity: 0.8, lineHeight: 20, color: colors.muted },
+  note: { textAlign: 'center', opacity: 0.8, lineHeight: 20, color: colors.muted, marginTop: 8 },
 });
