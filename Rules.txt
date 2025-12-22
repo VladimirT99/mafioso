@@ -1,0 +1,121 @@
+Mafioso – Game Rules
+Overview
+
+Mafioso is a social deduction game played in person. Players are secretly assigned roles and must work together through discussion, deception, and logic to achieve their team’s win condition.
+
+There are two main teams:
+
+Town
+
+Mafia
+
+The game alternates between Night and Day phases until one team wins.
+
+Roles
+Mafia
+
+Know who the other Mafia members are.
+
+Each night, the Mafia secretly choose one player to eliminate.
+
+Win when the Mafia equal or outnumber the Town.
+
+Town
+
+Do not know who the Mafia are.
+
+Win by eliminating all Mafia members.
+
+Detective (Town)
+
+Each night, may investigate one player.
+
+Learns whether that player is Mafia or Town.
+
+Doctor (Town)
+
+Each night, may protect one player.
+
+If the protected player is targeted by the Mafia, they survive.
+
+Game Setup
+
+One player creates a game and becomes the Host.
+
+Other players join using a room code or QR code.
+
+The Host selects the number of roles.
+
+Mafioso randomly assigns roles to each player.
+
+Roles are private — do not show your screen to anyone.
+
+Game Phases
+Night Phase
+
+All players close their eyes or remain silent.
+
+Mafia secretly choose a player to eliminate.
+
+Detective investigates one player.
+
+Doctor protects one player.
+
+Night ends once all actions are completed.
+
+Day Phase
+
+The app announces whether a player was eliminated.
+
+Players openly discuss who they believe is Mafia.
+
+Discussion is encouraged — lying is allowed.
+
+Voting Phase
+
+All alive players vote to eliminate one player.
+
+The player with the most votes is eliminated.
+
+In case of a tie, no one is eliminated (or the Host may decide).
+
+Elimination
+
+Eliminated players are out of the game.
+
+They may not speak, vote, or reveal information.
+
+Eliminated players should not influence the game.
+
+Win Conditions
+
+Town wins when all Mafia members are eliminated.
+
+Mafia wins when the number of Mafia is equal to or greater than the number of Town players.
+
+The app automatically detects and announces the winner.
+
+Fair Play Rules
+
+No screen sharing or showing roles.
+
+No phone communication during the game.
+
+Play honestly, but deception during discussion is allowed.
+
+The Host’s decisions are final if needed.
+
+Optional Rules (Host Settings)
+
+Reveal roles on elimination
+
+Timed discussion rounds
+
+Mafia vote must be unanimous
+
+Doctor cannot protect the same player twice in a row
+
+Final Note
+
+Mafioso is meant to be played socially and in person.
+The app handles the rules — the fun comes from the players.

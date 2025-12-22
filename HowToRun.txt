@@ -1,0 +1,5 @@
+1. Clone github repo
+
+2. In terminal type npm install
+
+3. Run it using npx expo start, then click i for IOS
