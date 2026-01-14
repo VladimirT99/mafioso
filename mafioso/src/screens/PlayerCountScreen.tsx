@@ -31,27 +31,27 @@ export default function PlayerCountScreen({ navigation }: Props) {
         maxLength={2}
       />
 
-  <Text style={styles.hint}>Recommended: 4–20 players</Text>
-  {!isValid && <Text style={styles.warn}>Please enter a number between 4 and 20.</Text>}
+      <Text style={styles.hint}>Recommended: 4–20 players</Text>
+      {!isValid && <Text style={styles.warn}>Please enter a number between 4 and 20.</Text>}
 
-      <View style={{ height: 18 }} />
-
-      <PrimaryButton
-        title="Next"
-        disabled={!isValid}
-        onPress={() => navigation.navigate('PlayerNames', { playerCount: parsed ?? 0 })}
-      />
+      <View style={styles.buttonContainer}>
+        <PrimaryButton
+          title="Next"
+          disabled={!isValid}
+          onPress={() => navigation.navigate('PlayerNames', { playerCount: parsed ?? 0 })}
+        />
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 24, justifyContent: 'center' },
-  label: { fontSize: 26, fontWeight: '900', marginBottom: 12, textAlign: 'center', color: colors.white },
+  container: { flex: 1, paddingHorizontal: 24, paddingTop: 20, paddingBottom: 32, justifyContent: 'center' },
+  label: { fontSize: 28, fontWeight: '900', marginBottom: 24, textAlign: 'center', color: colors.white },
   input: {
     borderWidth: 0,
     borderRadius: 16,
-    padding: 16,
+    padding: 18,
     fontSize: 22,
     textAlign: 'center',
     backgroundColor: colors.panel,
@@ -61,7 +61,11 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.14,
     shadowRadius: 18,
     elevation: 4,
+    marginBottom: 12,
   },
-  hint: { textAlign: 'center', marginTop: 12, opacity: 0.8, color: colors.muted },
-  warn: { textAlign: 'center', marginTop: 8, color: colors.warning, fontWeight: '800' },
+  hint: { textAlign: 'center', marginTop: 8, opacity: 0.8, color: colors.muted, fontSize: 15 },
+  warn: { textAlign: 'center', marginTop: 12, color: colors.warning, fontWeight: '800', fontSize: 14 },
+  buttonContainer: {
+    marginTop: 24,
+  },
 });

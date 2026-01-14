@@ -30,10 +30,10 @@ export default function App() {
           headerTintColor: colors.white,
         }}
       >
-        <Stack.Screen name="StartNewGame" component={StartNewGameScreen} options={{ title: 'Mafioso' }} />
-        <Stack.Screen name="PlayerCount" component={PlayerCountScreen} options={{ title: 'Number of Players' }} />
-        <Stack.Screen name="PlayerNames" component={PlayerNamesScreen} options={{ title: 'Player Names' }} />
-        <Stack.Screen name="AssignedRoles" component={AssignedRolesScreen} options={{ title: 'Assigned Roles' }} />
+        <Stack.Screen name="StartNewGame" component={StartNewGameScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="PlayerCount" component={PlayerCountScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="PlayerNames" component={PlayerNamesScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="AssignedRoles" component={AssignedRolesScreen} options={{ headerShown: false }} />
       </Stack.Navigator>
     </NavigationContainer>
   );
